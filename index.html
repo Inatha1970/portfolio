@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>portfolio</title>
+<head>
+    <style>
+        :root {
+            --primary-color:#4a6bff;
+            --secondart-color:#f8f9fa;
+            --dark-color:#212529;
+            --light-color:#ffffff;
+            --accent-color:#ff6b6b;
+            --text-color:#333;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--secondart-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--light-color);
+            box-shadow: 0px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        .nav-links {
+            margin-left: 2rem;
+
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        .nav-links a:hover {
+            color: var(--primary-color);
+
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease ;
+
+        }
+        .nav-links a :hover::after {
+          width: 100;
+
+        }
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+        section {
+            padding: 5rem 2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+
+        }
+        #home {
+            background: linear-gradient(135deg, var(--primary-color),var(--light-color));
+            color: var(--light-color);
+            text-align: center;
+
+        }
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+
+
+        }
+
+        .hero img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50px;
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            border: 5px solid var(--light-color);
+            box-shadow: 0 5px rgba(0, 0, 0, 0.1, );
+            transition: transform 0.3s ease;
+
+        }
+        .hero img:hover {
+            transform: scale(1,05);
+        }
+        .herp h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+.contact {
+padding: 100px 0;
+background-color: var(--light-color);
+
+}
+.hero p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+}
+.btn {
+    display: inline-block;
+    padding :0.8rem 1.5rem;
+    background-color: var(--light-color);
+    color: var(--primary-color);
+    border-radius:50px ;
+    font-weight: 600;text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+
+}
+.btn:hover{
+    background-color: var(--primary-color);
+    color: var(--light-color);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1, );
+}
+#about{
+    background-color: var(--light-color);
+
+}
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    color: var(--primary-color);
+}
+.about-content {
+    display: flex;
+    text-align: center;
+    gap/
+    gap: 3rem;
+    flex-wrap:wrap;
+}
+.about-text {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    flex-wrap:wrap;
+
+}
+.about-text {
+    flex: 1;
+    min-width:300px;
+}
+.about-text h3 {
+    font-size: 1,5rem;
+    margin-bottom: 1rem;
+
+}
+.about-text p {
+    margin-bottom: 1,5rem;
+}
+.about-image {
+    flex: 1;
+    min-width: 300px;
+    text-align: center;
+}
+.about-image img {
+    width: 100%;
+    max-width: 400px;
+    border-radius:10px ;
+    box-shadow:  0 10px 20px rgba(0, 0, 0, 0.1, );
+
+}
+.hobbies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap:2rem
+}
+.hobby-card {
+    background-color: var(--light-color);
+    border-radius:10px ;
+    padding: 1.5rem;
+    text-align: center;
+    transition: transform 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5, );
+}
+.hobby-card:hover{
+    transform: translateY(-10px);
+
+}
+.hobby-card i {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+
+}
+.hobby-card h3 {
+    margin-bottom: 1rem;
+}
+#skills {
+    background-color: var(--light-color);
+
+}
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+
+}
+.skill-box {
+    flex-basis: calc(50%-1rem);
+    max-width: 500px;
+    margin-bottom: 1rem;
+
+}
+.skill-title {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+
+}
+.skill-bar {
+    height: 10px;
+    background-color: var(--secondart-color);
+    border-radius: 5px;
+    overflow: hidden;
+}
+.skill-progress {
+    height: 100%;
+    background-color: var(--primary-color);
+    border-radius: 5px;
+    transition: width 1s ease-in-out;
+}
+.contact-form {
+max-width: 600px;
+margin: 0 auto;
+}
+.form-group{
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+.form-group input,.form-group textarea {
+width: 100%;
+padding: 12px;
+border: 1px solid#add;
+border-radius: 5px;
+font-size: 16px;
+}
+.form-group textarea{
+    height: 150px;
+    resize: vertical;
+}
+footer{
+    background-color: var(--primary-color);
+    color: var(--light-color);
+    text-align: center;
+    padding: 30px;
+}
+.social-inks{
+margin-bottom: 20px;
+}
+.social-inks a{
+
+    color: var(--light-color);
+    margin: 0 10px;
+    font-size: 20px;
+    transition: color 0.3s;
+}
+.social-inks a :hover {
+    color: var(--accent-color);
+
+}
+@media (max-width:768px) {
+    .hero-content{
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-text{
+        margin-bottom: 40px;
+    }
+    .hero-text h1{
+font-size: 32px;
+    }
+    .hero-image{
+        max-width: 100;
+    }
+    .nav-links{
+        display: none;
+    }
+}
+
+
+
+    </style>
+</head>
+<body>
+    
+            <nav>
+        <div class="logo">my Portfolio</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="##about">About</a></li>
+            <li><a href="#hobbies">hobbies</a></li>
+            <li><a href="#skills">skills</a></li>
+            <li><a href="#Contact">contact</a></li>
+            </ul>
+<div class="hamburger">
+    <i class="fas fa-bars"></i>
+</div>
+        </nav>
+
+        <section id="home">
+            <div class="container fade-in">
+                <div class="hero">
+                    <img src="girl-holding-laptop-hand_443637-7.avif">
+                        <h1>Hello, I'm Inatha</h1>
+                        <p>I'm web developer passionate about creating beutiful and functional websites. I specialized in HTML, CSS and JavaScript</p>
+                        <a href="#about" class="btn">learn more about me</a>
+                    </div>
+                </div>
+            </section>
+            <section id="About">
+<div class="container">
+    <h2 class="section-title">About me</h2>
+    <div class="about-content fade-in">
+    <div class="about-text">
+        <h3>who Am I?</h3>
+        <p> I'm a creative proffesinal with over five years of expiriencein web designand development. my journey in tech started when I was just 15 years old and I've been hooked  ever since</p>
+        <p>my Approach combines technical expertise with artistic sensibility, allowing me to create digital products that are both functional and beutiful.</p>
+        <p>When I'm not coding, you can find me exploring nature photography of experimenting with new recipe in kitchen </p>
+        <div class="about-image">
+            <img src="pexels-edmond-dantes-4344860.jpg">
+        </div>
+    </div>
+</div>
+</section>
+
+    <section id="hobbies">
+        <div class="container">
+        <h2 class="section-tittle">My Hobbies</h2>
+        <div class="hobbies-grid fade-in">
+            <div class="hobby-card">
+                <i class="fas fa-camera- retro"></i>
+                <h3>photography</h3>
+        <p>Exploring landscape and urban scenes through my lens captures moments that tell unique stories  </p>
+    </div>
+    <div class="hobby-card">
+        <i class="fas fa-book"></i>
+        <h3>Reading</h3>
+        <p>science finction and historical novels transport me to different worlds and times  </p>
+    </div>
+    <div class="hobby-card">
+    <i class="fas fa-hiking"></i>
+    <h3>hiking</h3>
+    <p>connecting with nature on mountain trails helps me clear my mind and inspiration </p>
+    </div>
+<div class="hobby-card">
+    <i class="fas fa-palette"></i>
+    <h3>painting</h3>
+    <p>abtract water color allow me to express emotions ab=nd ideas beyond words.</p>
+    </div>
+</div>
+</div>
+</section>
+<section id="skills">
+    <div class="container">
+        <h2 class="section-title">My skills</h2>
+        <div class="skill-container fade-in">
+            <div class="skill box">
+                <div class="skill-title">
+                    <span>HTML&CSS</span>
+                    <span>95%</span>
+                    </div>
+            <div class="skill-bar">
+                <div class="skill-progress" style="width: 95%;"></div>
+                </div>
+            </div>
+            <div class="skill-box">
+                <div class="skill-title">
+                    <span>JavaScript</span>
+                    <span>84%</span>
+                </div>
+
+                <div class="skill-bar">
+                    <div class="skill progress" style="width: 85%;"></div>
+
+                    </div>
+                </div>
+                <div class="skill-box">
+                    <div class="skill-tittle">
+                        <span>UI/UX design</span>
+                        <span>90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%;"></div>
+                            </div>
+                            </div>
+                                <div class="skill-box">
+                                        <di class="skill-tittle">
+                                            <span>Node.js</span>
+                                            <span>75%</span>
+                                            </div>
+                                            <div class="skill-progres" style="width: 70%;"></div>
+                                            <div class="skill-box">
+                                                <div class="skill-tittle" >
+                                                     <span>react</span>
+                                                     <span>80%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" style="width: 80%;"></div>
+                                    </div>
+                                    </div>
+                                     <div class="skill-box">
+                                                    <div class="skill-tittle">
+                                                        <span>photoshop</span>
+                                                        <span>70%</span>
+                                                    </div>
+                                                    <div class="skill-bar">
+                                <div class="skill-progress" style="width: 70%;"></div>
+                                </div>
+                            </div>
+                    </div>
+                </select>
+
+            <section id="contact">
+                <div class="container">
+                    <h2 class="section-tittle">GET IN TOUCH</h2>
+            <di class="contact-form fade-in">
+                <form>
+                    <div class="form-group">
+                        <label for="name">name</label>
+                        <input type="text" id="name" placeholder="your name required">
+                    
+                    </div>
+
+ <div class="form-group">
+    <label for="subject">subject</label>
+    <input type="text" id="subject"placeholder="subject">
+ </div>
+ <div class="form-group">
+    <label for="email">email</label>
+    <input type="email" id="email" placeholder="your email required">
+    </div>
+    <div class="form-group">
+        <label for="message">message</label>
+        <textarea id="message" placeholder="your message" required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">send message</button>
+</form>
+        <div class="social-links">
+
+            <a href="#" aria-label="linked in profile">linkedIn</a>
+            <a href="#" aria-label="Github profile">Github</a>
+            <a href="#" aria-label="Twitter profile">Twitter</a>
+     </div>
+      </div>
+     </div>
+     </selection>
+     <footer>
+            </p> <span id="year" ></span> my portfolo .all rights reserved.</p>
+</footer>
+</body>
+</htm>
